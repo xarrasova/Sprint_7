@@ -1,7 +1,7 @@
 import requests
 import allure
 import pytest
-from data import BASE_URL, ORDER_ENDPOINT
+from data import BASE_URL, ORDER_ENDPOINT, ORDER_PAYLOAD
 
 
 @allure.feature('Создание заказа')
@@ -10,17 +10,8 @@ class TestCreateOrder:
     @allure.title('Создание заказа с цветом: {color}')
     @pytest.mark.parametrize("color", [["BLACK"], ["GREY"], ["BLACK", "GREY"], []])
     def test_create_order_with_different_colors(self, color):
-        payload = {
-            "firstName": "Иван",
-            "lastName": "Петров",
-            "address": "ул. Центральная, 1",
-            "metroStation": 10,
-            "phone": "+7 999 999 99 99",
-            "rentTime": 1,
-            "deliveryDate": "2026-09-01",
-            "comment": "",
-            "color": color
-        }
+        payload = ORDER_PAYLOAD.copy()
+        payload["color"] = color
         response = requests.post(f"{BASE_URL}{ORDER_ENDPOINT}", json=payload)
 
         assert response.status_code == 201
